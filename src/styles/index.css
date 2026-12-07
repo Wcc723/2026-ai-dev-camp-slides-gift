@@ -1,0 +1,476 @@
+@import "tailwindcss";
+@import "./theme.css";
+
+/* 五套主題。每一套都掛在 [data-theme='<id>'] 上，順序無所謂 */
+@import "./themes/evolve.css";
+@import "./themes/pro.css";
+@import "./themes/casual.css";
+@import "./themes/dev.css";
+@import "./themes/paper.css";
+
+@layer base {
+  /*
+   * 別名要在每一個掛了主題的元素上重新求值。
+   *
+   * CSS 變數裡的 var() 是在「宣告它的那個元素」上算好、再把結果往下繼承的。
+   * @theme 只宣告在 :root，所以如果只靠它，首頁那種「深色頁面裡放一張淺色主題卡」
+   * 的巢狀預覽，卡片裡的 --color-ok 會是外層主題的 teal。這裡在每個 [data-theme]
+   * 上再宣告一次，別名就會跟著那一層的主題走。
+   */
+  :root,
+  [data-theme] {
+    --color-ok: var(--color-teal);
+    --color-warn: var(--color-amber);
+    --color-error: var(--color-danger);
+    --color-info: var(--color-blue);
+    --color-role-user: var(--color-coral);
+    --color-role-client: var(--color-blue);
+    --color-role-server: var(--color-violet);
+    --color-role-data: var(--color-teal);
+    --color-lang-html: var(--color-coral);
+    --color-lang-css: var(--color-blue);
+    --color-lang-javascript: var(--color-amber);
+    --color-lang-typescript: var(--color-sky);
+    --color-lang-jsx: var(--color-teal);
+    --color-lang-tsx: var(--color-violet);
+  }
+
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+  }
+
+  body {
+    background: var(--color-ink);
+    color: var(--color-paper);
+    font-family: var(--font-sans);
+    /*
+     * 只允許合成粗體，不允許合成斜體：「輕鬆」主題的中文圓體只有一個字重，
+     * 不合成的話標題裡的中文會停在細的那一階，跟旁邊粗體的西文對不上。
+     */
+    font-synthesis: weight;
+    text-rendering: geometricPrecision;
+    /*
+     * 這裡刻意「沒有」 -webkit-font-smoothing: antialiased。
+     * 那是「淺字壓深底」的補償，亮色主題下會把 24px 的繁體中文筆畫削細。
+     * 深色的「開發者」主題在 [data-theme='dev'] 底下單獨打開（見下面）。
+     */
+  }
+
+  /*
+   * 「開發者」的標題、頁碼、頁首也是等寬字（--font-display 是 JetBrains Mono），
+   * 所以連字整套關掉（理由見下面 code 那一段），標題裡的 `=>` 也照原樣顯示。
+   * 這兩個屬性會往下繼承，連 SVG 圖解裡的文字一起適用。
+   */
+  [data-theme='dev'] {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-variant-ligatures: none;
+    font-feature-settings:
+      'liga' 0,
+      'calt' 0;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--color-acid) 32%, transparent);
+    color: var(--color-paper);
+  }
+
+  :focus-visible {
+    /*
+     * 焦點框用 violet：acid 已經是「當前步驟」的顏色，而有些主題的 acid 跟 blue 同色相，
+     * violet 在五套主題裡都跟 acid 拉得開。
+     */
+    outline: 2px solid var(--color-violet);
+    outline-offset: 2px;
+  }
+
+  pre {
+    tab-size: 2;
+  }
+
+  code,
+  kbd {
+    font-family: var(--font-mono);
+  }
+
+  /*
+   * 等寬字不用連字。JetBrains Mono（進化、輕鬆、開發者的程式碼字型）預設會把
+   * `=>` 畫成 ⇒、`!==` 畫成 ≢、`->` 畫成 →、`>=` 畫成 ≥，學員照著投影抄程式碼會抄錯。
+   * 兩個屬性都寫：font-variant-ligatures 是標準寫法，font-feature-settings 蓋過
+   * Tailwind preflight 在 code / kbd / samp / pre 上設的 `normal`。
+   * 這段要放在 preflight 之後（同一個 base 層、後寫的贏），不要搬到 @theme 或更前面。
+   */
+  code,
+  kbd,
+  pre,
+  samp,
+  .font-mono {
+    font-variant-ligatures: none;
+    font-feature-settings:
+      'liga' 0,
+      'calt' 0;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-line-soft) transparent;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    border: 3px solid transparent;
+    border-radius: 999px;
+    background: var(--color-line-soft);
+    background-clip: content-box;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+/* ── 跟著主題變的小工具 ─────────────────────────────────────
+   顏色以外的主題差異（邊框粗細、陰影、底紋、頁首細條）都收在這幾個 utility 裡，
+   元件寫 `border-frame border-line elevate` 就好，不必知道現在是哪一套主題。 */
+
+/* 面板、卡片、程式碼框的邊框寬度：多數主題 1px，「輕鬆」是 3px 的粗描邊 */
+@utility border-frame {
+  border-style: solid;
+  border-width: var(--frame-width, 1px);
+}
+
+/* 浮起陰影的三個階與選單用的陰影。「輕鬆」是硬邊位移，「紙本」沒有陰影 */
+@utility elevate-sm {
+  box-shadow: var(--elevate-sm);
+}
+
+@utility elevate {
+  box-shadow: var(--elevate);
+}
+
+@utility elevate-lg {
+  box-shadow: var(--elevate-lg);
+}
+
+@utility elevate-menu {
+  box-shadow: var(--elevate-menu);
+}
+
+/*
+ * 不透明的淡色底：強調色 14% 混進 panel。寫法 `tint-acid`、`tint-teal`…（任何 --color-* 都可以）。
+ * 用它取代 `bg-acid/14`：半透明的底會透出舞台底紋，疊在不同表面上顏色也會不一樣；
+ * 而 scripts/check-themes.mjs 驗算的正是「混進 panel 的 14%」，所以上面壓 paper、muted 一定過。
+ * 跟 6px 的實心左框一起用（border-l-[6px] border-l-acid），語意才不會被投影機吃掉。
+ */
+@utility tint-* {
+  background-color: color-mix(in srgb, --value(--color-*) 14%, var(--color-panel));
+}
+
+/* 舞台底：底色 ink + 主題的底紋（方格、點陣或沒有）。稽核量的是 background-color */
+@utility bg-stage {
+  background-color: var(--color-ink);
+  background-image: var(--stage-pattern);
+  background-size: var(--stage-pattern-size);
+}
+
+/* 頁首頂端的細條：高度與漸層都由主題決定，「紙本」是 0 高度 */
+@utility chrome-stripe {
+  height: var(--chrome-stripe-height);
+  background: var(--chrome-stripe);
+}
+
+/* 封面 kicker 前面的字（開發者 `$ `、輕鬆 `★ `），其他主題是空字串 */
+@utility kicker-prefix {
+  &::before {
+    content: var(--kicker-prefix);
+  }
+}
+
+/* 頁首簡報名稱前面的字（開發者 `~/`） */
+@utility label-prefix {
+  &::before {
+    content: var(--label-prefix);
+  }
+}
+
+/*
+ * 可以「按下去」的按鈕（demo-kit 的膠囊、重播鈕、複製鈕都有掛）。
+ * 平常、hover、按下三個狀態的陰影與位移都由主題決定（themes/*.css 的 --press-*）：
+ * 輕鬆＝硬邊陰影，hover 浮高 1px、按下沉到陰影的位置；進化＝輕微浮起；
+ * 專業＝浮 1px；紙本、開發者＝不浮起，按下只往下沉 1px。
+ *
+ * ⚠ 不要跟 elevate-* 放在同一個元素上：兩個都設 box-shadow，誰贏看 CSS 順序。
+ * ⚠ 它會設 transform：同一個元素不要再掛 animate-float 這類也用 transform 的動畫，包一層再放。
+ * ⚠ 放在 overflow-auto 的捲動清單裡時，「輕鬆」的硬邊陰影會被裁掉，容器留 pr-1.5 pb-1.5。
+ */
+@utility pressable {
+  box-shadow: var(--press-shadow, none);
+  transition:
+    transform 120ms ease,
+    box-shadow 120ms ease,
+    background-color 120ms ease,
+    border-color 120ms ease,
+    color 120ms ease;
+
+  &:hover:not(:disabled) {
+    transform: var(--press-lift, none);
+    box-shadow: var(--press-shadow-hover, var(--press-shadow, none));
+  }
+
+  &:active:not(:disabled) {
+    transform: var(--press-sink, none);
+    box-shadow: var(--press-shadow-active, none);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+/*
+ * 螢光筆畫線：只畫在字的下半部，換行時每一行各自一段。
+ * 顏色是第二強調 highlight（每一套主題都驗過 paper / muted 壓在上面 ≥ 4.5:1）。
+ */
+@utility marker {
+  background-image: linear-gradient(
+    transparent 58%,
+    var(--color-highlight) 58%,
+    var(--color-highlight) 92%,
+    transparent 92%
+  );
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  padding-inline: 0.08em;
+}
+
+@layer components {
+  /*
+   * 翻頁進場動畫。
+   * 刻意用 CSS 而非 JS：元素的基準狀態就是可見的，動畫只是加分，
+   * 即使動畫被停用或瀏覽器節流，內容也一定看得到。
+   */
+  @keyframes slide-enter {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  /* 「輕鬆」主題：往上彈一下再落定 */
+  @keyframes slide-enter-bounce {
+    from {
+      opacity: 0;
+      transform: translateY(22px) scale(0.985);
+    }
+    60% {
+      opacity: 1;
+      transform: translateY(-4px) scale(1.003);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  /* 「開發者」主題：不位移，只有很快的淡入，像編輯器切換分頁 */
+  @keyframes slide-enter-fade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  .slide-enter {
+    animation: slide-enter 200ms ease-out;
+  }
+
+  [data-theme='casual'] .slide-enter {
+    animation: slide-enter-bounce 420ms cubic-bezier(0.34, 1.4, 0.64, 1);
+  }
+
+  [data-theme='dev'] .slide-enter {
+    animation: slide-enter-fade 140ms linear;
+  }
+
+  /* 開發者主題的游標閃爍（封面 kicker、終端機範例用） */
+  @keyframes caret-blink {
+    0%,
+    49% {
+      opacity: 1;
+    }
+    50%,
+    100% {
+      opacity: 0;
+    }
+  }
+
+  .caret-blink {
+    animation: caret-blink 1.05s step-end infinite;
+  }
+
+  /* ── 互動零件（src/components/demo-kit）用的動畫 ───────────────
+     每一支的「沒有動畫時的樣子」都是完整可見的終點：動畫被關掉（減少動態效果）、
+     或瀏覽器節流時，畫面仍然完整。全部都列在最下面的 reduced-motion 清單裡。 */
+
+  /* 彈進來：放大過頭再落定。頁碼、游標、剛出現的小徽章 */
+  @keyframes bounce-in {
+    from {
+      transform: scale(0.6);
+    }
+    60% {
+      transform: scale(1.15);
+    }
+    to {
+      transform: scale(1);
+    }
+  }
+
+  .animate-bounce-in {
+    animation: bounce-in 360ms cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+  }
+
+  /* 蓋章：從大、斜、透明壓下來。StatusMark 的 pop、Verdict 的結論 */
+  @keyframes stamp-pop {
+    from {
+      opacity: 0;
+      transform: scale(1.8) rotate(-14deg);
+    }
+    55% {
+      opacity: 1;
+      transform: scale(0.9) rotate(3deg);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .animate-stamp-pop {
+    animation: stamp-pop 420ms ease-out backwards;
+  }
+
+  /* 慢慢上下飄（裝飾用）。--float-rotate 可以讓它帶一點固定的傾斜 */
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0) rotate(var(--float-rotate, 0deg));
+    }
+    50% {
+      transform: translateY(-12px) rotate(var(--float-rotate, 0deg));
+    }
+  }
+
+  .animate-float {
+    animation: float 4.5s ease-in-out infinite;
+  }
+
+  .animate-float-slow {
+    animation: float 6.5s ease-in-out infinite;
+  }
+
+  /* 「可以點」的提示：輕輕跳。也是 TypingDots 三個點的彈跳（錯開 animation-delay） */
+  @keyframes reveal-hint {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-6px);
+    }
+  }
+
+  .animate-reveal-hint {
+    animation: reveal-hint 1.2s ease-in-out infinite;
+  }
+
+  /* 刪除線從左往右畫過去（舊做法、舊數字被劃掉） */
+  @keyframes strike-draw {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  .animate-strike-draw {
+    transform-origin: left center;
+    animation: strike-draw 360ms ease-out backwards;
+  }
+
+  /* 新的數值從上面掉下來、彈一下（揭曉結果） */
+  @keyframes value-drop {
+    from {
+      opacity: 0;
+      transform: translateY(-60px) scale(1.35);
+    }
+    60% {
+      opacity: 1;
+      transform: translateY(6px) scale(0.96);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .animate-value-drop {
+    animation: value-drop 620ms cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+  }
+
+  /*
+   * 蓋住答案的卡片往上掀走。唯一一支「終點是看不見」的動畫：
+   * 播完停在透明（forwards），也不再吃點擊；元件之後可以把它拿掉。
+   * 減少動態效果時直接跳到終點（下面的 visibility: hidden）。
+   */
+  @keyframes cover-lift {
+    from {
+      transform: none;
+    }
+    to {
+      opacity: 0;
+      transform: translateY(-115%) rotate(-7deg);
+    }
+  }
+
+  .animate-cover-lift {
+    pointer-events: none;
+    transform-origin: top left;
+    animation: cover-lift 560ms cubic-bezier(0.55, 0, 0.75, 0.2) forwards;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .slide-enter,
+    [data-theme='casual'] .slide-enter,
+    [data-theme='dev'] .slide-enter,
+    .caret-blink,
+    .animate-bounce-in,
+    .animate-stamp-pop,
+    .animate-float,
+    .animate-float-slow,
+    .animate-reveal-hint,
+    .animate-strike-draw,
+    .animate-value-drop {
+      animation: none;
+    }
+
+    /* 掀開的卡片：不播動畫，直接停在「已經掀走」 */
+    .animate-cover-lift {
+      animation: none;
+      visibility: hidden;
+    }
+  }
+}

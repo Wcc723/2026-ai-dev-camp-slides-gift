@@ -1,0 +1,8 @@
+export {
+  Stage,
+  STAGE_WIDTH,
+  STAGE_HEIGHT,
+  HEADER_HEIGHT,
+  FOOTER_HEIGHT,
+  CONTENT_HEIGHT,
+} from './Stage';

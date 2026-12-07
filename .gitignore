@@ -1,0 +1,41 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor / agent local settings
+.vscode/*
+!.vscode/extensions.json
+.idea
+.claude/settings.local.json
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# 金鑰與憑證（.env、.env.development、.env.public 是刻意提交的，只放 VITE_DECK_MODE）
+*.pem
+*.key
+id_rsa*
+.npmrc
+.envrc
+credentials*.json
+service-account*.json
+
+# 改版前的備份（只留在本機，不要提交）
+_backup/
+
+# Python
+__pycache__/
+*.py[cod]

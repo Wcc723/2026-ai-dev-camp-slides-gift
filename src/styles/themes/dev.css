@@ -1,0 +1,114 @@
+/**
+ * 主題「開發者」Dev：技術分享、Lightning Talk、程式碼導覽。
+ *
+ * 深色編輯器的底、終端機綠當主強調，標題與頁碼用等寬字（JetBrains Mono），
+ * 舞台底是很淡的格線，kicker 前面帶 `$ `、頁首簡報名稱前面帶 `~/`。
+ * 語法色接近 GitHub Dark，程式碼井比面板再深一階。
+ *
+ * ⚠ 這是唯一的深色主題，方向跟其他四套相反：
+ *   - on-accent 是深色字（壓在亮綠、亮藍的實心色塊上）
+ *   - highlight 是「深色」的填色（上面壓淺色的 paper），不是亮黃
+ *   - 淡色底（tint-*，強調色 14% 混進 panel）在深底上會更暗，存在感靠 6px 實心左框
+ *   - SVG 素材本來就是為深底畫的，asset-plate 就是比面板更深的底
+ *   - 線條要比亮色主題「亮」一截才看得到：投影機做不出黑，深底上的暗線會先被環境光吃掉。
+ *     line 對 panel 約 2.5:1、line-soft 約 1.5:1（亮色主題是 1.6:1 與 1.3:1）
+ */
+@layer base {
+  [data-theme='dev'] {
+    color-scheme: dark;
+
+    --color-ink: #0d1117;
+    --color-ink-soft: #0a0d12;
+    --color-panel: #151b23;
+    --color-panel-lift: #1d2530;
+    --color-line: #4b5a6c;
+    --color-line-soft: #2f3946;
+    --color-letterbox: #0d1117;
+    --color-chrome: #0a0d12;
+
+    --color-paper: #e6edf3;
+    --color-muted: #b1bac4;
+    --color-faint: #929dab;
+    --color-on-accent: #0a0d12;
+
+    --color-acid: #3fd98a;
+    --color-coral: #ff9e64;
+    --color-teal: #4fd1d9;
+    --color-blue: #79b8ff;
+    --color-lime: #d4e157;
+    --color-sky: #a5d6ff;
+    --color-violet: #d2a8ff;
+    --color-amber: #e3b341;
+    --color-danger: #ff7b7b;
+
+    --color-highlight: #1f4b36;
+    --color-asset-plate: #0a0d12;
+
+    --color-code-bg: #0a0e14;
+    --color-code-hl: #172537;
+    --color-code-text: #e6edf3;
+    --color-code-comment: #8f9aa6;
+    --color-code-punct: #b1bac4;
+    --color-code-keyword: #ff7b72;
+    --color-code-string: #a5d6ff;
+    --color-code-function: #d2a8ff;
+    --color-code-number: #79c0ff;
+    --color-code-attr: #ffa657;
+    --color-code-class: #f2cc60;
+    --color-code-selector: #7ee787;
+
+    --font-sans: "Inter", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei",
+      system-ui, sans-serif;
+    --font-display: "JetBrains Mono", "SF Mono", "PingFang TC", "Noto Sans TC",
+      Menlo, monospace;
+    --font-mono: "JetBrains Mono", "SF Mono", Menlo, Monaco, Consolas, monospace;
+
+    --radius-sm: 4px;
+    --radius-md: 5px;
+    --radius-lg: 6px;
+    --radius-xl: 8px;
+    --radius-2xl: 10px;
+    --radius-3xl: 14px;
+
+    /*
+     * 框線維持 1px 的編輯器細線，看不看得到靠 line 的亮度（上面那段），不靠加粗：
+     * 改成 2px 會讓每一個框、膠囊、程式碼井的尺寸都變，demo-kit 的小標籤也會變得很重。
+     */
+    --frame-width: 1px;
+    --elevate-sm: 0 0 0 0 transparent;
+    --elevate: 0 16px 40px -12px rgb(0 0 0 / 55%);
+    --elevate-lg: 0 28px 70px -16px rgb(0 0 0 / 70%);
+    --elevate-menu: 0 18px 48px rgb(0 0 0 / 60%);
+
+    /* 可以按的按鈕（index.css 的 pressable）：不浮起、沒有陰影，按下沉 1px（像編輯器的按鈕） */
+    --press-shadow: 0 0 0 0 transparent;
+    --press-shadow-hover: 0 0 0 0 transparent;
+    --press-shadow-active: 0 0 0 0 transparent;
+    --press-lift: none;
+    --press-sink: translateY(1px);
+
+    /* 舞台格線：line-soft 調亮之後只取 55%，格線維持原本的淡度，不跟內容搶 */
+    --stage-pattern: linear-gradient(
+        to right,
+        color-mix(in srgb, var(--color-line-soft) 55%, transparent) 1px,
+        transparent 1px
+      ),
+      linear-gradient(
+        to bottom,
+        color-mix(in srgb, var(--color-line-soft) 55%, transparent) 1px,
+        transparent 1px
+      );
+    --stage-pattern-size: 40px 40px;
+
+    --chrome-stripe: linear-gradient(
+      90deg,
+      var(--color-acid),
+      var(--color-teal) 45%,
+      var(--color-violet)
+    );
+    --chrome-stripe-height: 2px;
+
+    --kicker-prefix: "$ ";
+    --label-prefix: "~/";
+  }
+}

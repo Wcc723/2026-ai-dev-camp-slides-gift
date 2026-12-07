@@ -1,0 +1,4 @@
+interface:
+  display_name: "Deck Guide"
+  short_description: "陪學員從訪談、選主題、定大綱到發表，做出一份自己的互動簡報"
+  default_prompt: "Use $deck-guide to coach a student through making their own deck in this repo: interview first (occasion, audience, length, materials, one-sentence key message), recommend one of the five themes, agree on a page-by-page outline before touching any file, scaffold with pnpm new-deck, fill pages skeleton-first, copy interactive patterns from the pattern gallery, then run pnpm lint, pnpm build and the audit script until every page passes. Ask before any push or deploy."

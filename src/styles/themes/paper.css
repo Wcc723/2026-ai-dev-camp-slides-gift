@@ -1,0 +1,90 @@
+/**
+ * 主題「紙本」Paper：讀書會、知識整理、長篇講解。
+ *
+ * 這是這套版型原本的預設（technical-editorial light）：淨白米紙面、深墨的字、
+ * 低彩度的印刷油墨強調色（品紅、赭石、青碧、群青），沒有陰影與底紋，
+ * 標題用窄體。整體像一本排版講究的技術書。
+ *
+ * 色值與對比都沿用原本稽核過的那一組（舊版的完整說明在 _backup/ 的封存檔裡）。
+ */
+@layer base {
+  [data-theme='paper'] {
+    color-scheme: light;
+
+    --color-ink: #f4f1e8;
+    --color-ink-soft: #e9e5d9;
+    --color-panel: #fffdf9;
+    --color-panel-lift: #efebe0;
+    --color-line: #c2b8a2;
+    --color-line-soft: #dad4c4;
+    --color-letterbox: #f4f1e8;
+    --color-chrome: #e9e5d9;
+
+    --color-paper: #211f19;
+    --color-muted: #4f4a39;
+    --color-faint: #5c5440;
+    --color-on-accent: #fffdf9;
+
+    --color-acid: #9f257b;
+    --color-coral: #883a20;
+    --color-teal: #095c5a;
+    --color-blue: #2a3796;
+    --color-lime: #126625;
+    --color-sky: #1a6196;
+    --color-violet: #6c3297;
+    --color-amber: #5e4410;
+    --color-danger: #891d36;
+
+    --color-highlight: #ecd9a6;
+    --color-asset-plate: #211f19;
+
+    --color-code-bg: #e9e5d9;
+    --color-code-hl: #e3d6d1;
+    --color-code-text: #211f19;
+    --color-code-comment: #5c5440;
+    --color-code-punct: #4f4a39;
+    --color-code-keyword: #883a20;
+    --color-code-string: #126625;
+    --color-code-function: #095c5a;
+    --color-code-number: #2a3796;
+    --color-code-attr: #5e4410;
+    --color-code-class: #6c3297;
+    --color-code-selector: #1a6196;
+
+    --font-sans: "Avenir Next", "PingFang TC", "Noto Sans TC",
+      "Microsoft JhengHei", system-ui, sans-serif;
+    --font-display: "Avenir Next Condensed", "DIN Condensed", "PingFang TC",
+      "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    --font-mono: "SF Mono", "JetBrains Mono", "Fira Code", Menlo, Monaco,
+      Consolas, monospace;
+
+    --radius-sm: 4px;
+    --radius-md: 6px;
+    --radius-lg: 8px;
+    --radius-xl: 12px;
+    --radius-2xl: 16px;
+    --radius-3xl: 24px;
+
+    --frame-width: 1px;
+    --elevate-sm: 0 0 0 0 transparent;
+    --elevate: 0 0 0 0 transparent;
+    --elevate-lg: 0 0 0 0 transparent;
+    --elevate-menu: 0 16px 40px rgb(58 48 28 / 16%);
+
+    /* 可以按的按鈕（index.css 的 pressable）：紙面不浮起、沒有陰影，按下沉 1px */
+    --press-shadow: 0 0 0 0 transparent;
+    --press-shadow-hover: 0 0 0 0 transparent;
+    --press-shadow-active: 0 0 0 0 transparent;
+    --press-lift: none;
+    --press-sink: translateY(1px);
+
+    --stage-pattern: none;
+    --stage-pattern-size: auto;
+
+    --chrome-stripe: none;
+    --chrome-stripe-height: 0px;
+
+    --kicker-prefix: "";
+    --label-prefix: "";
+  }
+}

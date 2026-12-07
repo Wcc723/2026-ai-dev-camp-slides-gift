@@ -1,0 +1,104 @@
+/**
+ * 主題「進化」Evolve：預設主題。
+ *
+ * 給「AI 開發進化營」的預設樣子：冷白的底、深靛色的字、電光靛紫當主強調，
+ * 頁首頂端一條靛紫到天藍的漸層細線，舞台底有很淡的方格。
+ * 圓角中等、陰影是柔和的浮起，不搶內容。適合課程、工具介紹、成果發表等大多數場合。
+ *
+ * ⚠ 這一套的值必須跟 src/styles/theme.css 的 @theme 一字不差（那份是給 Tailwind 的名冊）。
+ *   改完跑 `node scripts/check-themes.mjs evolve`。
+ */
+@layer base {
+  [data-theme='evolve'] {
+    color-scheme: light;
+
+    --color-ink: #f5f6fb;
+    --color-ink-soft: #eaecf5;
+    --color-panel: #ffffff;
+    --color-panel-lift: #f0f1f8;
+    --color-line: #c5cadb;
+    --color-line-soft: #e0e3ee;
+    --color-letterbox: #f5f6fb;
+    --color-chrome: #ffffff;
+
+    --color-paper: #151935;
+    --color-muted: #444a69;
+    --color-faint: #575d7d;
+    --color-on-accent: #ffffff;
+
+    --color-acid: #4f3fe0;
+    --color-coral: #b83d0b;
+    --color-teal: #0f766e;
+    --color-blue: #1d5fd1;
+    --color-lime: #3d6b12;
+    --color-sky: #0b6aa6;
+    --color-violet: #a1239f;
+    --color-amber: #8a5300;
+    --color-danger: #c0163f;
+
+    --color-highlight: #b9eefc;
+    --color-asset-plate: #151935;
+
+    --color-code-bg: #f2f4fa;
+    --color-code-hl: #e5e7fb;
+    --color-code-text: #151935;
+    --color-code-comment: #575d7d;
+    --color-code-punct: #444a69;
+    --color-code-keyword: #b23c0b;
+    --color-code-string: #0f6f67;
+    --color-code-function: #4f3fe0;
+    --color-code-number: #1d5ac4;
+    --color-code-attr: #845000;
+    --color-code-class: #9c219a;
+    --color-code-selector: #0b64a0;
+
+    --font-sans: "Inter", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei",
+      system-ui, sans-serif;
+    --font-display: "Plus Jakarta Sans", "Inter", "PingFang TC", "Noto Sans TC",
+      "Microsoft JhengHei", sans-serif;
+    --font-mono: "JetBrains Mono", "SF Mono", Menlo, Monaco, Consolas, monospace;
+
+    --radius-sm: 6px;
+    --radius-md: 8px;
+    --radius-lg: 10px;
+    --radius-xl: 14px;
+    --radius-2xl: 20px;
+    --radius-3xl: 28px;
+
+    /* 面板邊框寬度與浮起陰影（見 index.css 的 border-frame / elevate-*） */
+    --frame-width: 1px;
+    --elevate-sm: 0 1px 2px rgb(21 25 53 / 6%);
+    --elevate: 0 1px 3px rgb(21 25 53 / 6%), 0 12px 32px -8px rgb(21 25 53 / 12%);
+    --elevate-lg: 0 28px 64px -16px rgb(21 25 53 / 22%);
+    --elevate-menu: 0 18px 48px -8px rgb(21 25 53 / 24%);
+
+    /* 舞台底紋：很淡的方格，面板會把它蓋掉，只在留白處看得到 */
+    /* 可以按的按鈕（index.css 的 pressable）：輕微浮起，按下回到原位 */
+    --press-shadow: 0 1px 2px rgb(21 25 53 / 6%);
+    --press-shadow-hover: 0 2px 4px rgb(21 25 53 / 6%),
+      0 10px 20px -10px rgb(21 25 53 / 26%);
+    --press-shadow-active: 0 1px 2px rgb(21 25 53 / 6%);
+    --press-lift: translateY(-2px);
+    --press-sink: translateY(0);
+
+    --stage-pattern: linear-gradient(
+        to right,
+        color-mix(in srgb, var(--color-line-soft) 75%, transparent) 1px,
+        transparent 1px
+      ),
+      linear-gradient(
+        to bottom,
+        color-mix(in srgb, var(--color-line-soft) 75%, transparent) 1px,
+        transparent 1px
+      );
+    --stage-pattern-size: 56px 56px;
+
+    /* 頁首頂端的細線 */
+    --chrome-stripe: linear-gradient(90deg, var(--color-acid), var(--color-sky));
+    --chrome-stripe-height: 4px;
+
+    /* 封面 kicker 與頁首簡報名稱前面的字（不需要就給空字串） */
+    --kicker-prefix: "";
+    --label-prefix: "";
+  }
+}

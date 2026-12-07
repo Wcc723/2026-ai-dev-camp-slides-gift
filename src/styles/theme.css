@@ -1,0 +1,131 @@
+/**
+ * 色票與版面 token 的「名冊」。
+ *
+ * 這個專案有五套主題（見 `src/themes/index.ts`）。每一套主題的實際值寫在
+ * `src/styles/themes/<id>.css`，掛在 `[data-theme='<id>']` 上；這個檔只做兩件事：
+ *
+ * 1. 把 token 名稱登記給 Tailwind（有登記才有 `bg-acid`、`text-muted` 這些 utility）
+ * 2. 提供預設主題「進化」的值：萬一 data-theme 沒掛上，畫面仍然是完整的一套
+ *
+ * ⚠ 這裡的值必須跟 `themes/evolve.css` 一字不差。`node scripts/check-themes.mjs`
+ *   會比對兩邊、檢查每一套主題有沒有漏 token、並驗算關鍵配對的對比度。
+ *   改任何一套主題的色票之後都要跑一次。
+ *
+ * ⚠ 強調色的 token 名稱是「角色」不是「色相」。每一套主題的 acid 都是「主強調」，
+ *   但在「進化」是靛紫、「專業」是海軍藍、「輕鬆」是葡萄紫、「開發者」是終端機綠、
+ *   「紙本」是品紅。元件裡寫 `text-acid` 就好，換主題時自動換成那一套的主強調。
+ *   選色看角色註解，不要照名字猜顏色。
+ */
+/*
+ * 用 `static` 是必要的：Tailwind v4 預設只輸出「有被 utility 用到」的變數，
+ * 但這裡的 token 也會被 SVG 圖解以 var(--color-*) 直接引用、被色票頁即時讀取，
+ * 沒有 static 的話那些變數不會出現在產出的 CSS 裡。
+ */
+@theme static {
+  /* ── 表面 ─────────────────────────────────────────── */
+  --color-ink: #f5f6fb; /* 舞台與頁面底色 */
+  --color-ink-soft: #eaecf5; /* 下沉的表面：圖解節點、表單井 */
+  --color-panel: #ffffff; /* 卡片、面板 */
+  --color-panel-lift: #f0f1f8; /* 浮起／hover，只疊在 panel 上 */
+  --color-line: #c5cadb; /* 主要邊框（「輕鬆」主題裡是粗描邊的深墨色） */
+  --color-line-soft: #e0e3ee; /* 次要分隔線、底紋 */
+  /* letterbox 是保留的 token，目前沒有元件用 bg-letterbox：內容區縮放後旁邊露出來的
+     是 SlideTemplate 外層的 bg-stage（ink + 主題底紋）。五套主題都跟 ink 同值 */
+  --color-letterbox: #f5f6fb;
+  --color-chrome: #ffffff; /* 頁首、頁尾的底 */
+
+  /* ── 前景 ─────────────────────────────────────────── */
+  --color-paper: #151935; /* 主要文字 */
+  --color-muted: #444a69; /* 次要文字 */
+  --color-faint: #575d7d; /* 標籤、行號、表頭 */
+  --color-on-accent: #ffffff; /* 實心強調色塊上的字 */
+
+  /* ── 強調色 ───────────────────────────────────────────
+     一頁最多兩個強調色。九支都可以當文字色（對四種表面 ≥ 4.5:1）。 */
+  --color-acid: #4f3fe0; /* 主強調：當前步驟、CTA、頁碼、kicker */
+  --color-coral: #b83d0b; /* 對比強調：問題、舊做法、警示 */
+  --color-teal: #0f766e; /* 正向：成功、資料流、連線 */
+  --color-blue: #1d5fd1; /* 資訊：說明、表格連結 */
+
+  /* ── 延伸色（圖解需要更多可辨識色時）──────────────── */
+  --color-lime: #3d6b12; /* 執行、命令、輸出 */
+  --color-sky: #0b6aa6; /* 型別、選擇器 */
+  --color-violet: #a1239f; /* 類別、元件、後端角色 */
+  --color-amber: #8a5300; /* 過渡、等待中 */
+  --color-danger: #c0163f; /* 錯誤、破壞性操作 */
+
+  /* ── 第二強調與素材底板 ─────────────────────────────
+     highlight 只當實心填色（螢光筆、頁首細條、選取色），不當文字色。
+     asset-plate 是 SVG 素材底下那塊深色底板：素材是奶白線稿、為深底畫的。 */
+  --color-highlight: #b9eefc;
+  --color-asset-plate: #151935;
+
+  /* ── 程式碼 ───────────────────────────────────────────
+     prism-react-renderer 產生的 inline style 直接寫 var(--color-code-*)，
+     所以語法色也會跟著主題換（見 src/components/codeTheme.ts）。 */
+  --color-code-bg: #f2f4fa; /* 程式碼井 */
+  --color-code-hl: #e5e7fb; /* 高亮列（不透明，搭配 6px acid 左框） */
+  --color-code-text: #151935;
+  --color-code-comment: #575d7d;
+  --color-code-punct: #444a69;
+  --color-code-keyword: #b23c0b;
+  --color-code-string: #0f6f67;
+  --color-code-function: #4f3fe0;
+  --color-code-number: #1d5ac4;
+  --color-code-attr: #845000;
+  --color-code-class: #9c219a;
+  --color-code-selector: #0b64a0;
+
+  /* ── 語意色、角色色、語言色 ─────────────────────────
+     全部是 var() 別名。⚠ 別名要在每一個 [data-theme] 元素上重新求值，
+     所以 index.css 的 base 層會在 `:root, [data-theme]` 上再宣告一次同樣的對應，
+     少了那一段，巢狀的主題預覽（首頁的主題卡）會拿到外層主題的 ok / role 色。 */
+  --color-ok: var(--color-teal);
+  --color-warn: var(--color-amber);
+  --color-error: var(--color-danger);
+  --color-info: var(--color-blue);
+
+  --color-role-user: var(--color-coral); /* 使用者、操作端 */
+  --color-role-client: var(--color-blue); /* 前端、瀏覽器 */
+  --color-role-server: var(--color-violet); /* 後端、API（不用 acid：有些主題 acid 跟 blue 同色相） */
+  --color-role-data: var(--color-teal); /* 狀態、資料庫 */
+
+  --color-lang-html: var(--color-coral);
+  --color-lang-css: var(--color-blue);
+  --color-lang-javascript: var(--color-amber);
+  --color-lang-typescript: var(--color-sky);
+  --color-lang-jsx: var(--color-teal);
+  --color-lang-tsx: var(--color-violet);
+
+  /* ── 素材色票（12 個 SVG 素材內建的色值，僅供對照，五套主題共用）──
+     素材是奶白線稿配深色填色，本來就是為深底畫的，所以一律墊 asset-plate 底板。 */
+  --color-icon-base: #f7f2e7;
+  --color-icon-plate: #121a21;
+  --color-icon-coral: #ff6b5a;
+  --color-icon-lime: #c8f04b;
+  --color-icon-teal: #42d7c2;
+
+  /* ── 字體 ─────────────────────────────────────────────
+     西文字體從 Google Fonts 載入：main.tsx 呼叫 loadThemeFonts()（src/themes/fonts.ts），
+     五套主題的字型都在同一條網址。中文優先用系統的蘋方；
+     離線或載入失敗時整串退回系統字，不會壞版。 */
+  --font-sans: "Inter", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei",
+    system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", "PingFang TC", "Noto Sans TC",
+    "Microsoft JhengHei", sans-serif;
+  --font-mono: "JetBrains Mono", "SF Mono", Menlo, Monaco, Consolas, monospace;
+
+  /* ── 圓角（覆寫 Tailwind 的階，元件照常寫 rounded-2xl）── */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 14px;
+  --radius-2xl: 20px;
+  --radius-3xl: 28px;
+}
+
+/* 舞台基準尺寸：所有版面都以這組座標撰寫，再等比縮放到視窗 */
+:root {
+  --stage-width: 1920;
+  --stage-height: 1080;
+}

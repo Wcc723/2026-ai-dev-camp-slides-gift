@@ -1,0 +1,94 @@
+/**
+ * 主題「專業」Pro：提案、期末報告、對外簡報。
+ *
+ * 白底、海軍藍的字與主強調、金色只當細條與螢光筆。標題用襯線體（思源宋體），
+ * 圓角收到最小、沒有底紋、陰影幾乎看不見：讓版面像一份正式的報告，而不是一個 App。
+ *
+ * ⚠ 這一套的 acid（海軍藍）跟 blue 色相接近，只靠明度分開。
+ *   圖解裡要分兩種角色時，用 role-* 別名（後端角色已經改指向 violet），不要 acid 對 blue。
+ */
+@layer base {
+  [data-theme='pro'] {
+    color-scheme: light;
+
+    --color-ink: #f6f7f9;
+    --color-ink-soft: #eceef2;
+    --color-panel: #ffffff;
+    --color-panel-lift: #f1f3f6;
+    --color-line: #c3cad6;
+    --color-line-soft: #e1e5ec;
+    --color-letterbox: #f6f7f9;
+    --color-chrome: #ffffff;
+
+    --color-paper: #0e1a2b;
+    --color-muted: #3b4759;
+    --color-faint: #525e71;
+    --color-on-accent: #ffffff;
+
+    --color-acid: #0b3a7e;
+    --color-coral: #a8361c;
+    --color-teal: #0a6b5e;
+    --color-blue: #1c62c0;
+    --color-lime: #3f6b1a;
+    --color-sky: #0b6b8f;
+    --color-violet: #5b3a9e;
+    --color-amber: #835500;
+    --color-danger: #b3122e;
+
+    --color-highlight: #f3d58a;
+    --color-asset-plate: #0e1a2b;
+
+    --color-code-bg: #f4f6f9;
+    --color-code-hl: #e8eef8;
+    --color-code-text: #0e1a2b;
+    --color-code-comment: #535f73;
+    --color-code-punct: #3b4759;
+    --color-code-keyword: #a3341b;
+    --color-code-string: #0a6659;
+    --color-code-function: #0b3a7e;
+    --color-code-number: #1a5cb4;
+    --color-code-attr: #7a4f00;
+    --color-code-class: #5b3a9e;
+    --color-code-selector: #0a6587;
+
+    --font-sans: "IBM Plex Sans", "PingFang TC", "Noto Sans TC",
+      "Microsoft JhengHei", "Helvetica Neue", Arial, sans-serif;
+    --font-display: "Noto Serif TC", "Source Han Serif TC", "Songti TC",
+      "PMingLiU", serif;
+    --font-mono: "IBM Plex Mono", "SF Mono", Menlo, Consolas, monospace;
+
+    --radius-sm: 2px;
+    --radius-md: 3px;
+    --radius-lg: 4px;
+    --radius-xl: 6px;
+    --radius-2xl: 8px;
+    --radius-3xl: 12px;
+
+    --frame-width: 1px;
+    --elevate-sm: 0 1px 1px rgb(14 26 43 / 6%);
+    --elevate: 0 1px 2px rgb(14 26 43 / 6%), 0 4px 14px rgb(14 26 43 / 5%);
+    --elevate-lg: 0 14px 36px rgb(14 26 43 / 12%);
+    --elevate-menu: 0 14px 36px rgb(14 26 43 / 16%);
+
+    /* 可以按的按鈕（index.css 的 pressable）：只浮 1px，陰影幾乎看不見 */
+    --press-shadow: 0 1px 1px rgb(14 26 43 / 6%);
+    --press-shadow-hover: 0 2px 6px rgb(14 26 43 / 10%);
+    --press-shadow-active: 0 0 0 0 transparent;
+    --press-lift: translateY(-1px);
+    --press-sink: translateY(0);
+
+    --stage-pattern: none;
+    --stage-pattern-size: auto;
+
+    /* 海軍藍為主、尾端一小段金色 */
+    --chrome-stripe: linear-gradient(
+      90deg,
+      var(--color-acid) 0 84%,
+      var(--color-highlight) 84% 100%
+    );
+    --chrome-stripe-height: 5px;
+
+    --kicker-prefix: "";
+    --label-prefix: "";
+  }
+}

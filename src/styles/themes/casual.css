@@ -1,0 +1,99 @@
+/**
+ * 主題「輕鬆」Casual：學習心得、讀書會、社群分享。
+ *
+ * 奶油色點陣紙、深紫墨粗描邊、硬邊位移陰影、大圓角，葡萄紫 × 陽光黃雙強調，
+ * 字體是圓體（Fredoka／Nunito + 粉圓）。翻頁帶一點彈跳（index.css 的 slide-enter）。
+ *
+ * ⚠ 這一套的 line 是「描邊用的深墨色」，不是淺灰分隔線。要淡的分隔線用 line-soft。
+ * ⚠ 硬邊陰影會被 overflow 容器裁掉：放在 overflow-auto 裡的卡片不要加 elevate，
+ *   或容器留 pr-2 pb-2。
+ */
+@layer base {
+  [data-theme='casual'] {
+    color-scheme: light;
+
+    --color-ink: #fff7e8;
+    --color-ink-soft: #fbeed6;
+    --color-panel: #ffffff;
+    --color-panel-lift: #fff3db;
+    --color-line: #2d2244;
+    --color-line-soft: #ecdcbf;
+    --color-letterbox: #fff7e8;
+    --color-chrome: #ffffff;
+
+    --color-paper: #2d2244;
+    --color-muted: #574a6c;
+    --color-faint: #645778;
+    --color-on-accent: #ffffff;
+
+    --color-acid: #6a3fd4;
+    --color-coral: #c23f0c;
+    --color-teal: #0b7a6b;
+    --color-blue: #1f63c6;
+    --color-lime: #477509;
+    --color-sky: #0d6ca4;
+    --color-violet: #a02c8c;
+    --color-amber: #8b5600;
+    --color-danger: #c4172e;
+
+    --color-highlight: #ffd43b;
+    --color-asset-plate: #2d2244;
+
+    --color-code-bg: #fffaf0;
+    --color-code-hl: #fff0c2;
+    --color-code-text: #2d2244;
+    --color-code-comment: #625577;
+    --color-code-punct: #574a6c;
+    --color-code-keyword: #b23a0b;
+    --color-code-string: #0a6f61;
+    --color-code-function: #6a3fd4;
+    --color-code-number: #1c5bb6;
+    --color-code-attr: #7f4f00;
+    --color-code-class: #962a84;
+    --color-code-selector: #0c6498;
+
+    --font-sans: "Nunito", "Huninn", "PingFang TC", "Noto Sans TC",
+      "Microsoft JhengHei", sans-serif;
+    --font-display: "Fredoka", "Huninn", "PingFang TC", "Noto Sans TC",
+      "Microsoft JhengHei", sans-serif;
+    --font-mono: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+
+    --radius-sm: 8px;
+    --radius-md: 10px;
+    --radius-lg: 14px;
+    --radius-xl: 18px;
+    --radius-2xl: 26px;
+    --radius-3xl: 34px;
+
+    --frame-width: 3px;
+    --elevate-sm: 3px 3px 0 0 var(--color-line);
+    --elevate: 6px 6px 0 0 var(--color-line);
+    --elevate-lg: 10px 10px 0 0 var(--color-line);
+    --elevate-menu: 6px 6px 0 0 var(--color-line);
+
+    /* 可以按的按鈕（index.css 的 pressable）：硬邊陰影，hover 浮高 1px、按下沉到陰影的位置 */
+    --press-shadow: 3px 3px 0 0 var(--color-line);
+    --press-shadow-hover: 4px 4px 0 0 var(--color-line);
+    --press-shadow-active: 0 0 0 0 var(--color-line);
+    --press-lift: translate(-1px, -1px);
+    --press-sink: translate(3px, 3px);
+
+    --stage-pattern: radial-gradient(
+      circle,
+      var(--color-line-soft) 2.2px,
+      transparent 2.6px
+    );
+    --stage-pattern-size: 36px 36px;
+
+    /* 左半葡萄紫、右半陽光黃 */
+    --chrome-stripe: linear-gradient(
+      90deg,
+      var(--color-acid) 0 50%,
+      var(--color-highlight) 50% 100%
+    );
+    --chrome-stripe-height: 6px;
+
+    --kicker-prefix: "★ ";
+    --label-prefix: "";
+  }
+}
