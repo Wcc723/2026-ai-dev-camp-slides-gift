@@ -9,6 +9,110 @@
 - **跟 Claude Code 一起做**：在 Claude Code 裡說「我想做一份簡報」，`deck-guide` 會從訪談、選主題、定大綱一路帶你做到上台
 - 頁首頁尾滿版貼齊視窗、跟著視窗等比縮放，16:9 的視窗看起來就是一張等比縮放的 1920×1080；投影、直播、錄影看到的排版完全一樣
 
+**怎麼拿**：先登入 GitHub，按這一頁右上角綠色的「Use this template」→「Create a new repository」（或[直接點這裡](https://github.com/Wcc723/2026-ai-dev-camp-slides-gift/generate)），開一份自己的儲存庫，clone 下來照著[快速開始](#快速開始)做。
+
+![首頁：最上面是「我的簡報」，下面五張主題卡，點卡片就會打開那套主題的範本簡報](docs/images/home.webp)
+
+## 版型一覽
+
+分三層，可以自由組合：**主題**決定整份簡報的外觀，**版型**決定一頁怎麼排，**互動元件**是放進頁面裡、可以操作的內容。
+
+### 五套主題
+
+每一套都附一份完整的範本簡報，`pnpm dev` 之後從首頁的主題卡點進去。每套主題的版型與功能都一樣，換主題只要改一行（見[換主題](#換主題)）。
+
+下面寫成 `#/themes/evolve` 的是網址的後半段，接在 `pnpm dev` 印出的網址後面，例如 `http://localhost:5173/#/themes/evolve`。
+
+#### 進化 `evolve`（預設）
+
+冷白底、深靛字、電光靛紫，淡方格底紋與漸層細線。適合**課程教學、工具介紹、成果發表**。
+範本：〈我的 AI 開發工作流〉`#/themes/evolve`
+
+| 封面 | 內頁 |
+| --- | --- |
+| ![進化主題的封面：我的 AI 開發工作流](docs/images/theme-evolve-1.webp) | ![進化主題的內頁：五個階段的工作流圖解](docs/images/theme-evolve-2.webp) |
+
+#### 專業 `pro`
+
+白底、海軍藍與金色細條，襯線標題、最小圓角。適合**專題提案、期末報告、對外簡報**。
+範本：〈專題提案：AI 客服知識庫〉`#/themes/pro`
+
+| 封面 | 內頁 |
+| --- | --- |
+| ![專業主題的封面：AI 客服知識庫](docs/images/theme-pro-1.webp) | ![專業主題的內頁：結論先講，三張數字卡與一條決策請求](docs/images/theme-pro-2.webp) |
+
+#### 輕鬆 `casual`
+
+奶油點陣紙、粗描邊、硬邊陰影，葡萄紫 × 陽光黃、圓體字。適合**學習心得、讀書會、社群分享**。
+範本：〈30 天 AI 學習心得〉`#/themes/casual`
+
+| 封面 | 內頁 |
+| --- | --- |
+| ![輕鬆主題的封面：30 天 AI 學習心得](docs/images/theme-casual-1.webp) | ![輕鬆主題的內頁：四週的信心曲線與每週紀錄](docs/images/theme-casual-2.webp) |
+
+#### 開發者 `dev`（深色）
+
+深色編輯器、終端機綠、等寬標題與 GitHub Dark 語法色。適合**技術分享、Lightning Talk、程式碼導覽**。
+範本：〈Lightning Talk：用 Claude Code 寫一個 CLI〉`#/themes/dev`
+
+| 封面 | 內頁 |
+| --- | --- |
+| ![開發者主題的封面：用 Claude Code 寫一個 CLI](docs/images/theme-dev-1.webp) | ![開發者主題的內頁：終端機跑完指令，右邊出現產生的週報](docs/images/theme-dev-2.webp) |
+
+#### 紙本 `paper`
+
+淨白米紙面、墨色文字、印刷油墨強調色，沒有陰影。適合**讀書會、知識整理、長篇講解**。
+範本：〈讀書會導讀：寫給工程師的提示工程〉`#/themes/paper`
+
+| 封面 | 內頁 |
+| --- | --- |
+| ![紙本主題的封面：讀書會導讀](docs/images/theme-paper-1.webp) | ![紙本主題的內頁：書中金句與出處](docs/images/theme-paper-2.webp) |
+
+### 九種版型
+
+一頁的內容由一種版型決定，五套主題都能用。下面的截圖刻意混用不同主題。
+
+<table>
+  <tr>
+    <td width="33%" valign="top"><img src="docs/images/layout-title.webp" alt="title 版型：封面的大標題、導言、署名，右邊一張素材"><br><b><code>title</code> 封面</b><br>大標題、導言、署名，可以配一張素材或照片</td>
+    <td width="33%" valign="top"><img src="docs/images/layout-points.webp" alt="points 版型：六張條列卡片"><br><b><code>points</code> 條列</b><br>重點條列，每一點可以加一行補充</td>
+    <td width="33%" valign="top"><img src="docs/images/layout-table.webp" alt="table 版型：目標與 KPI 表格"><br><b><code>table</code> 表格</b><br>規格對照、資源清單，儲存格可以放連結</td>
+  </tr>
+  <tr>
+    <td width="33%" valign="top"><img src="docs/images/layout-demo.webp" alt="demo 版型：單選小測驗，答對後顯示說明"><br><b><code>demo</code> 互動範例</b><br>主力版型，放任何可以操作的 React 元件</td>
+    <td width="33%" valign="top"><img src="docs/images/layout-html.webp" alt="html 版型：左半邊是實際執行的網頁卡片，右半邊另外用 code 版型列出寫法"><br><b><code>html</code> 原生網頁</b><br>直接寫 HTML、CSS、JavaScript，樣式跟簡報隔離（圖的左半邊）</td>
+    <td width="33%" valign="top"><img src="docs/images/layout-code.webp" alt="code 版型：三個檔案分頁，重點行有底色"><br><b><code>code</code> 程式碼</b><br>語法上色、多檔分頁、標出重點行</td>
+  </tr>
+  <tr>
+    <td width="33%" valign="top"><img src="docs/images/layout-diagram.webp" alt="diagram 版型：四個概念的關係圖"><br><b><code>diagram</code> 圖解</b><br>流程、架構、關係圖，顏色跟著主題換</td>
+    <td width="33%" valign="top"><img src="docs/images/layout-assets.webp" alt="assets 版型：十二個 SVG 素材"><br><b><code>assets</code> 素材牆</b><br>內建 12 個 SVG 素材，也可以加自己的</td>
+    <td width="33%" valign="top"><img src="docs/images/layout-split.webp" alt="split 版型：左邊架構圖，右邊程式碼"><br><b><code>split</code> 左右分割</b><br>左右各放一種版型，五種比例，還能再切一層</td>
+  </tr>
+</table>
+
+實際的樣子在 `#/showcase/layouts`〈簡報版型示範〉，共 11 頁，另外還有五套主題對照與即時讀值的色票；每一種的寫法看 `src/showcase/版型示範/slides.ts`。
+
+### 互動元件
+
+`#/showcase/patterns`〈互動元件範例集〉共 30 頁。看中哪一個，直接請 Claude Code 放進你的簡報；想自己來，就照那一頁導言寫的檔名，從 `src/showcase/互動範例/` 複製到自己的簡報資料夾，改掉文字，再到 `slides.ts` 加一頁。這裡挑六個：
+
+<table>
+  <tr>
+    <td width="50%" valign="top"><img src="docs/images/pattern-chat.webp" alt="對話模擬：換題目就會播放 AI 的回覆"><br><b>對話模擬</b></td>
+    <td width="50%" valign="top"><img src="docs/images/pattern-prompt-builder.webp" alt="組一個好提示詞：勾選目標、上下文、驗收，右邊即時組出提示詞"><br><b>組一個好提示詞</b></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><img src="docs/images/pattern-issue-spotter.webp" alt="找出藏起來的問題：程式碼上標出四處問題"><br><b>找出藏起來的問題</b></td>
+    <td width="50%" valign="top"><img src="docs/images/pattern-decision-tree.webp" alt="跟著決策樹走一次：情境沿著是與否走到答案"><br><b>跟著決策樹走一次</b></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><img src="docs/images/pattern-context.webp" alt="工作記憶有上限：格子塞滿之後，最早放進去的專案規則被擠出去"><br><b>工作記憶有上限</b></td>
+    <td width="50%" valign="top"><img src="docs/images/pattern-match.webp" alt="連連看：左邊症狀連到右邊原因"><br><b>連連看：症狀對原因</b></td>
+  </tr>
+</table>
+
+另外還有終端機、`@` 檔案與 `/` 指令、權限確認、流程動畫、分類、先猜再揭曉、檢查清單、條件比較等等。
+
 ---
 
 ## ⛔ 先讀這個：本儲存庫不發佈簡報
@@ -29,9 +133,18 @@ Pages 開在這裡，「產生器」與「產出的簡報」會綁在同一個�
 
 `pnpm deploy:pages` 有防呆會直接中止。**不要繞過它**，部署相關的決定請先聯絡**卡斯伯（@wcc723）**。
 
-### 要做自己的簡報？請重建一份儲存庫
+### 要做自己的簡報？先開一份自己的儲存庫
 
-不要直接 commit 或 push 到這個 repo。把這份專案複製成自己的儲存庫再開發：
+不要直接 commit 或 push 到這個 repo。兩種方式擇一：
+
+**方式一：Use this template（推薦）**。登入 GitHub 後按「Use this template」→「Create a new repository」，會得到一份歷史乾淨、完全屬於你的儲存庫，`origin` 也已經是你的：
+
+```bash
+git clone https://github.com/<你的帳號>/<你的儲存庫>.git
+cd <你的儲存庫>
+```
+
+**方式二：clone 之後自己重建**。先在 GitHub 開一個空的儲存庫，再執行：
 
 ```bash
 # 1. 取得一份乾淨的副本
@@ -40,12 +153,12 @@ cd my-course-slides
 
 # 2. 重建 git 歷史，換成自己的 remote
 rm -rf .git
-git init && git add -A && git commit -m "init: 從簡報產生器起始"
+git init -b main && git add -A && git commit -m "init: 從簡報產生器起始"
 git remote add origin git@github.com:<你的帳號>/my-course-slides.git
 git push -u origin main
 ```
 
-用 `rm -rf .git` 重建而不是 fork：歷史乾淨、不會誤推回來，而且發佈用的儲存庫本來就跟產生器的開發歷史無關。
+兩種方式都不是 fork：歷史乾淨、不會誤推回來，而且發佈用的儲存庫本來就跟產生器的開發歷史無關。
 
 ### 在你自己的儲存庫部署
 
@@ -93,26 +206,11 @@ pnpm dev
 
 `demos.tsx`、`diagrams.tsx` 只管怎麼畫，換題材不用動。刪掉一頁時，`slides.ts` 裡那一頁 import 的元件名稱也要一起刪，不然型別檢查與 lint 會失敗（每份範本的開頭都列了每一頁要刪哪些）。
 
-## 五套主題
-
-| 主題 | id | 長相 | 適合 | 範本簡報 |
-| --- | --- | --- | --- | --- |
-| 進化（預設） | `evolve` | 冷白底、深靛字、電光靛紫，淡方格底紋與漸層細線 | 課程教學、工具介紹、成果發表 | `#/themes/evolve`〈我的 AI 開發工作流〉 |
-| 專業 | `pro` | 白底、海軍藍與金色細條，襯線標題、最小圓角 | 專題提案、期末報告、對外簡報 | `#/themes/pro`〈專題提案：AI 客服知識庫〉 |
-| 輕鬆 | `casual` | 奶油點陣紙、粗描邊、硬邊陰影，葡萄紫 × 陽光黃、圓體字 | 學習心得、讀書會、社群分享 | `#/themes/casual`〈30 天 AI 學習心得〉 |
-| 開發者 | `dev` | 深色編輯器、終端機綠、等寬標題與 GitHub Dark 語法色 | 技術分享、Lightning Talk、程式碼導覽 | `#/themes/dev`〈Lightning Talk：用 Claude Code 寫一個 CLI〉 |
-| 紙本 | `paper` | 淨白米紙面、墨色文字、印刷油墨強調色，沒有陰影 | 讀書會、知識整理、長篇講解 | `#/themes/paper`〈讀書會導讀：寫給工程師的提示工程〉 |
+## 換主題
 
 - **正式換主題**：改簡報 `slides.ts` 裡的 `export const slideTheme: ThemeId = 'pro';` 這一行。
 - **臨時預覽**：網址加 `?theme=dev`，或課程選單 →「切換主題（預覽）」。翻頁時會保留，不會改到程式碼。
 - 想要自己的配色：照 `src/themes/index.ts` 開頭的步驟新增第六套主題，改完跑 `pnpm check:themes`。不要在元件裡寫色碼。
-
-另外兩份參考範本：
-
-| 網址 | 內容 |
-| --- | --- |
-| `#/showcase/layouts` | 〈簡報版型示範〉11 頁：九種版型各一頁、五套主題、即時讀值的色票 |
-| `#/showcase/patterns` | 〈互動元件範例集〉30 頁：零件盒，以及對話與 Agent、提示詞與檢查、流程與動畫、測驗與比較四組互動元件 |
 
 ## 指令
 
